@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Arc Study Guide — BWS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy-1:#050A14; --navy-2:#0A1224; --navy-3:#101B33; --navy-4:#16223d;
+    --gold:#D4AF37; --gold-2:#F3D77A; --gold-dim:#8a7228;
+    --text:#EDEFF5; --text-dim:#9AA3B5;
+    --green:#4ADE80; --red:#F87171; --border:#233152;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{
+    background:radial-gradient(1200px 800px at 20% -10%, #14213f 0%, var(--navy-1) 55%);
+    color:var(--text); font-family:'Barlow',sans-serif; line-height:1.6; padding-bottom:120px;
+  }
+  h1,h2,h3,.headline{font-family:'Bebas Neue',sans-serif;letter-spacing:.03em;}
+  .mono{font-family:'DM Mono',monospace;}
+  a{color:var(--gold-2);}
+
+  .hero{padding:60px 24px 34px;text-align:center;border-bottom:1px solid var(--border);}
+  .hero .eyebrow{color:var(--gold);font-family:'DM Mono',monospace;letter-spacing:.25em;font-size:.72rem;text-transform:uppercase;}
+  .hero h1{font-size:clamp(2.2rem,5.5vw,3.8rem);background:linear-gradient(120deg,var(--gold-2),var(--gold),#fff5d6);-webkit-background-clip:text;background-clip:text;color:transparent;margin:.3em 0 .2em;}
+  .hero p.sub{color:var(--text-dim);max-width:680px;margin:0 auto;font-size:1.02rem;}
+  .howto{
+    max-width:720px;margin:22px auto 0;background:var(--navy-3);border:1px solid var(--border);
+    border-radius:12px;padding:16px 20px;text-align:left;font-size:.9rem;color:var(--text-dim);
+  }
+  .howto strong{color:var(--gold-2);}
+
+  .nav-wrap{position:sticky;top:0;z-index:50;background:rgba(5,10,20,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--border);}
+  .nav-scroll{display:flex;gap:8px;overflow-x:auto;padding:12px 16px;scrollbar-width:none;}
+  .nav-scroll::-webkit-scrollbar{display:none;}
+  .pill{flex:0 0 auto;padding:9px 15px;border-radius:999px;border:1px solid var(--border);background:var(--navy-3);color:var(--text-dim);font-family:'DM Mono',monospace;font-size:.75rem;cursor:pointer;white-space:nowrap;transition:.2s;}
+  .pill:hover{border-color:var(--gold-dim);color:var(--text);}
+  .pill.active{background:linear-gradient(120deg,var(--gold),var(--gold-2));color:#1a1400;font-weight:600;border-color:transparent;}
+  .progress-track{height:3px;background:var(--navy-4);width:100%;}
+  .progress-bar{height:100%;background:linear-gradient(90deg,var(--gold-dim),var(--gold));width:11%;transition:width .3s;}
+
+  main{max-width:880px;margin:0 auto;padding:40px 20px;}
+  .module{display:none;animation:fade .4s ease;}
+  .module.active{display:block;}
+  @keyframes fade{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:translateY(0);}}
+
+  .module-tag{display:inline-block;color:var(--gold);font-family:'DM Mono',monospace;font-size:.8rem;letter-spacing:.15em;text-transform:uppercase;margin-bottom:8px;}
+  .module h2{font-size:clamp(1.7rem,3.8vw,2.4rem);margin-bottom:16px;color:#fff;}
+  .module h3{font-size:1.2rem;color:var(--gold-2);margin:26px 0 10px;font-weight:700;}
+  .module p{margin-bottom:14px;color:#dfe3ee;}
+  .module ul,.module ol{margin:8px 0 16px 22px;color:#dfe3ee;}
+  .module li{margin-bottom:7px;}
+  strong{color:var(--gold-2);}
+  .ca{font-family:'DM Mono',monospace;background:var(--navy-1);border:1px solid var(--border);padding:2px 6px;border-radius:4px;font-size:.8rem;color:var(--gold-2);word-break:break-all;}
+
+  /* KEY TERMS BOX */
+  .keyterms{background:var(--navy-3);border:1px solid var(--gold-dim);border-radius:12px;padding:18px 20px;margin:18px 0;}
+  .keyterms .kt-label{font-family:'DM Mono',monospace;color:var(--gold);font-size:.72rem;letter-spacing:.15em;text-transform:uppercase;margin-bottom:10px;display:block;}
+  .kt-item{margin-bottom:10px;padding-bottom:10px;border-bottom:1px solid var(--border);}
+  .kt-item:last-child{margin-bottom:0;padding-bottom:0;border-bottom:none;}
+  .kt-term{font-weight:700;color:#fff;font-size:.95rem;}
+  .kt-def{color:var(--text-dim);font-size:.88rem;margin-top:2px;}
+
+  .stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin:16px 0;}
+  .stat{background:var(--navy-4);border:1px solid var(--border);border-radius:10px;padding:14px;text-align:center;}
+  .stat .n{font-family:'DM Mono',monospace;color:var(--gold-2);font-size:1.1rem;font-weight:500;}
+  .stat .l{color:var(--text-dim);font-size:.7rem;text-transform:uppercase;letter-spacing:.08em;margin-top:4px;}
+
+  table{width:100%;border-collapse:collapse;margin:16px 0;font-size:.9rem;}
+  th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--border);}
+  th{color:var(--gold);font-family:'DM Mono',monospace;font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;}
+  td{color:#dfe3ee;}
+
+  /* RECAP */
+  .recap{border-left:3px solid var(--gold);background:rgba(212,175,55,.07);border-radius:0 10px 10px 0;padding:16px 18px;margin:22px 0;}
+  .recap .r-label{font-family:'DM Mono',monospace;color:var(--gold);font-size:.72rem;letter-spacing:.15em;text-transform:uppercase;margin-bottom:8px;display:block;}
+  .recap ul{margin:0 0 0 20px;}
+  .recap li{color:#e8ebf3;margin-bottom:6px;}
+
+  .card{background:var(--navy-3);border:1px solid var(--border);border-radius:14px;padding:18px 20px;margin:16px 0;}
+  .card.warn{border-color:#5a3a1e;background:#1f1610;}
+  .card.warn .label{color:#f0a95c;}
+  .card.legit{border-color:#1e5a3a;background:#0f1f16;}
+  .card.legit .label{color:var(--green);}
+  .card .label{font-family:'DM Mono',monospace;font-size:.72rem;letter-spacing:.15em;text-transform:uppercase;margin-bottom:8px;display:block;}
+
+  /* SELF-CHECK */
+  .selfcheck-wrap{margin:24px 0;}
+  .sc-label{font-family:'DM Mono',monospace;color:var(--gold);font-size:.72rem;letter-spacing:.15em;text-transform:uppercase;margin-bottom:10px;display:block;}
+  .sc-card{background:var(--navy-4);border:1px solid var(--border);border-radius:10px;padding:14px 16px;margin-bottom:10px;}
+  .sc-q{color:#fff;font-weight:600;font-size:.92rem;margin-bottom:8px;}
+  .sc-toggle{background:var(--navy-3);border:1px solid var(--gold-dim);color:var(--gold-2);font-family:'DM Mono',monospace;font-size:.75rem;padding:6px 12px;border-radius:7px;cursor:pointer;}
+  .sc-a{display:none;margin-top:10px;padding-top:10px;border-top:1px dashed var(--border);color:var(--text-dim);font-size:.88rem;}
+  .sc-a.show{display:block;}
+
+  /* GLOSSARY */
+  .glossary-list dl{display:grid;grid-template-columns:1fr;gap:14px;}
+  .g-item{background:var(--navy-3);border:1px solid var(--border);border-radius:10px;padding:14px 16px;}
+  .g-term{font-weight:700;color:var(--gold-2);font-size:.95rem;}
+  .g-def{color:#dfe3ee;font-size:.88rem;margin-top:4px;}
+
+  /* QUIZ (practice exam) */
+  .qcard{background:var(--navy-3);border:1px solid var(--border);border-radius:14px;padding:22px;margin-bottom:16px;}
+  .qcard .qnum{color:var(--gold);font-family:'DM Mono',monospace;font-size:.78rem;letter-spacing:.1em;}
+  .qcard h4{font-size:1.05rem;margin:8px 0 14px;color:#fff;}
+  .opt{display:block;width:100%;text-align:left;background:var(--navy-4);border:1px solid var(--border);color:#dfe3ee;padding:12px 14px;border-radius:8px;margin-bottom:8px;cursor:pointer;font-family:'Barlow',sans-serif;font-size:.93rem;transition:.15s;}
+  .opt:hover{border-color:var(--gold-dim);}
+  .opt.correct{background:#123420;border-color:var(--green);color:#c8f7d8;}
+  .opt.incorrect{background:#3a1616;border-color:var(--red);color:#f7c8c8;}
+  .opt[disabled]{cursor:default;}
+  .explain{display:none;margin-top:10px;padding:10px 14px;background:var(--navy-1);border-radius:8px;color:var(--text-dim);font-size:.86rem;}
+  .explain.show{display:block;}
+  #scoreBox{display:none;text-align:center;padding:28px;background:var(--navy-3);border:1px solid var(--gold-dim);border-radius:14px;margin-bottom:20px;}
+  #scoreBox .big{font-family:'Bebas Neue';font-size:2.8rem;color:var(--gold-2);}
+
+  .floatnav{position:fixed;bottom:0;left:0;right:0;background:rgba(5,10,20,.95);backdrop-filter:blur(10px);border-top:1px solid var(--border);padding:14px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px;z-index:50;}
+  .btn{padding:12px 22px;border-radius:10px;border:1px solid var(--border);background:var(--navy-3);color:var(--text);font-weight:600;cursor:pointer;font-size:.9rem;}
+  .btn.primary{background:linear-gradient(120deg,var(--gold),var(--gold-2));color:#1a1400;border:none;}
+  .btn:disabled{opacity:.3;cursor:not-allowed;}
+  .floatnav .mid{color:var(--text-dim);font-family:'DM Mono',monospace;font-size:.72rem;text-align:center;flex:1;}
+  @media(max-width:600px){.floatnav .btn span.txt{display:none;}}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="eyebrow">Block Wall Street · Study Guide</div>
+  <h1>ARC STUDY GUIDE</h1>
+  <p class="sub">A self-study companion covering Circle's Arc blockchain and the ecosystem built on it. Read a section, check the key terms, test yourself, then move on.</p>
+  <div class="howto">
+    <strong>How to use this guide:</strong> Go section by section — don't skip ahead. Each one has an <strong>Overview</strong> to read carefully, a <strong>Key Terms</strong> box to memorize, <strong>Key Facts</strong> to know cold, a <strong>Quick Recap</strong> to review before moving on, and 2 <strong>Check Your Understanding</strong> questions — try to answer before revealing. When you finish all 7 sections, review the <strong>Glossary</strong>, then take the <strong>Practice Exam</strong> to confirm what stuck.
+  </div>
+</div>
+
+<div class="nav-wrap">
+  <div class="nav-scroll" id="navScroll"></div>
+  <div class="progress-track"><div class="progress-bar" id="progressBar"></div></div>
+</div>
+
+<main id="main"></main>
+
+<div class="floatnav">
+  <button class="btn" id="prevBtn" onclick="go(-1)">← <span class="txt">Prev</span></button>
+  <div class="mid" id="midLabel">Section 1 of 9</div>
+  <button class="btn primary" id="nextBtn" onclick="go(1)"><span class="txt">Next</span> →</button>
+</div>
+
+<script>
+/* ============ SECTION CONTENT ============ */
+const modules = [
+{
+  id:"arc",
+  tag:"Section 1",
+  title:"What Is Arc?",
+  html:`
+    <h3>Overview</h3>
+    <p>Arc is a public Layer-1 blockchain built by <strong>Circle</strong>, the company behind USDC. Circle calls it "the economic OS for the internet" — infrastructure meant to host global markets, real-time value movement, and AI-agent transactions. Arc's public mainnet launched on <strong>September 16, 2026</strong>.</p>
+    <p>Unlike open chains such as Ethereum or Solana, where anyone can become a validator, Arc runs on <strong>proof-of-authority</strong>: a fixed, known, SOC 2-certified set of roughly 20 institutional validators produces and validates every block. Developers can still deploy contracts and transact without approval — the application layer is permissionless even though the consensus layer isn't.</p>
+    <p>Every transaction fee on Arc is paid in <strong>USDC</strong> instead of a separate volatile gas token. That gives businesses predictable, dollar-denominated costs — a deliberate choice aimed at treasuries, fintechs, and payment companies rather than retail traders.</p>
+
+    <div class="keyterms">
+      <span class="kt-label">Key Terms</span>
+      <div class="kt-item"><div class="kt-term">Layer-1 blockchain</div><div class="kt-def">A base blockchain network (like Ethereum or Bitcoin) that other applications are built on top of, rather than a network that runs on top of another chain.</div></div>
+      <div class="kt-item"><div class="kt-term">Proof-of-authority (PoA)</div><div class="kt-def">A consensus model where a fixed, known set of approved validators — not an open market of anonymous stakers — produces and confirms blocks.</div></div>
+      <div class="kt-item"><div class="kt-term">Validator</div><div class="kt-def">An entity responsible for confirming and adding new blocks of transactions to the blockchain.</div></div>
+      <div class="kt-item"><div class="kt-term">Gas fee</div><div class="kt-def">The transaction fee paid to use a blockchain network. On Arc, this fee is paid in USDC.</div></div>
+      <div class="kt-item"><div class="kt-term">Finality</div><div class="kt-def">The point at which a transaction is considered permanent and irreversible on the blockchain.</div></div>
+    </div>
+
+    <h3>Key Facts</h3>
+    <div class="stat-grid">
+      <div class="stat"><div class="n">Sept 16, 2026</div><div class="l">Mainnet launch</div></div>
+      <div class="stat"><div class="n">~20</div><div class="l">SOC 2 validators</div></div>
+      <div class="stat"><div class="n">&lt;1 sec</div><div class="l">Finality</div></div>
+      <div class="stat"><div class="n">3,000+ TPS</div><div class="l">Throughput target</div></div>
+    </div>
+    <p>Founding validators include <strong>BlackRock, Visa, Mastercard, DTCC, Standard Chartered, Sumitomo Corporation, Galaxy, Figment, MoneyGram, Goldman Sachs,</strong> and Circle itself.</p>
+    <p>Arc's stated use cases: asset tokenization, onchain FX, cross-border payments, treasury management, capital markets settlement, and agentic (AI-driven) economic activity.</p>
+
+    <div class="card warn">
+      <span class="label">Important caveat to remember</span>
+      Circle minted 10 billion ARC tokens as a technical milestone exploring a future move from Proof of Authority toward Proof of Stake — but Circle's own account confirmed ARC <strong>is not live, tradeable, available for public use, or active for staking, governance, fees, or utility.</strong> Official contract: <span class="ca">0xA12Cd81d0f9988E3d60c4B6a0D52D368Ef3c788d</span>. Anything else calling itself "ARC" right now is not this token.
+    </div>
+
+    <div class="recap">
+      <span class="r-label">Quick Recap</span>
+      <ul>
+        <li>Arc = Circle's own Layer-1 blockchain, live since Sept 16, 2026</li>
+        <li>Proof-of-authority — fixed institutional validators, not open staking</li>
+        <li>Gas is paid in USDC, not a volatile native token</li>
+        <li>Validators include BlackRock, Visa, Mastercard, Goldman Sachs, and more</li>
+        <li>Circle's own ARC token exists on-chain but is confirmed NOT tradeable or live yet</li>
+      </ul>
+    </div>
+
+    <div class="selfcheck-wrap">
+      <span class="sc-label">Check Your Understanding</span>
+      <div class="sc-card">
+        <div class="sc-q">1. Why does Arc use USDC for gas instead of its own volatile token?</div>
+        <button class="sc-toggle" onclick="toggleSC(this)">Show answer</button>
+        <div class="sc-a">Because predictable, dollar-denominated fees matter to the institutions Arc is built for — treasuries and fintechs don't want transaction costs swinging with a speculative token's price.</div>
+      </div>
+      <div class="sc-card">
+        <div class="sc-q">2. Is Circle's ARC token currently something you can buy or trade?</div>
+        <button class="sc-toggle" onclick="toggleSC(this)">Show answer</button>
+        <div class="sc-a">No. Circle confirmed the minted ARC token is not live, tradeable, or active for any utility yet — it was minted only as a technical milestone.</div>
+      </div>
+    </div>
+  `
+},
+{
+  id:"aave",
+  tag:"Section 2",
+  title:"Aave V4 on Arc",
+  html:`
+    <h3>Overview</h3>
+    <p><strong>Aave</strong> is one of the largest, longest-running lending protocols in DeFi — users supply assets like USDC to earn yield, and others borrow against posted collateral. Aave deployed its next-generation <strong>V4</strong> protocol on Arc at mainnet launch, the clearest signal that real, audited DeFi infrastructure is taking Arc seriously.</p>
+    <p>The deployment followed a public governance process: Aave Labs published a "Temp Check" proposal on <strong>May 29, 2026</strong>, which advanced through formal review before going live September 16. The proposal committed a minimum of <strong>$2M/year over 5 years ($10M total)</strong> to the Aave DAO.</p>
+    <p>V4 introduces a <strong>Hub-and-Spoke</strong> liquidity architecture and switches to <strong>ERC-4626 vaults</strong>, replacing V3's rebasing aTokens — both changes aimed at handling institutional-scale volume more cleanly.</p>
+
+    <div class="keyterms">
+      <span class="kt-label">Key Terms</span>
+      <div class="kt-item"><div class="kt-term">Lending protocol</div><div class="kt-def">A DeFi application where users supply assets to earn interest, and others borrow against collateral — all managed by smart contracts, not a bank.</div></div>
+      <div class="kt-item"><div class="kt-term">Hub-and-Spoke model</div><div class="kt-def">Aave V4's architecture: a central Liquidity Hub aggregates assets per chain, while customizable Spoke markets draw from that shared pool with their own risk settings.</div></div>
+      <div class="kt-item"><div class="kt-term">ERC-4626</div><div class="kt-def">A token vault standard that avoids the "rebasing" behavior of older interest-bearing tokens, simplifying accounting for integrators and auditors.</div></div>
+      <div class="kt-item"><div class="kt-term">Temp Check / ARFC</div><div class="kt-def">Early stages of Aave's governance process — a Temp Check gauges community sentiment before a proposal advances to a formal request-for-comment (ARFC) and eventual vote.</div></div>
+      <div class="kt-item"><div class="kt-term">TVL (Total Value Locked)</div><div class="kt-def">The total dollar value of assets deposited in a DeFi protocol — a common measure of adoption and trust.</div></div>
+    </div>
+
+    <h3>Key Facts</h3>
+    <table>
+      <tr><th>Date</th><th>Event</th></tr>
+      <tr><td>May 29, 2026</td><td>Aave Labs publishes Temp Check proposal</td></tr>
+      <tr><td>Sept 16, 2026</td><td>Aave V4 goes live on Arc, alongside Morpho</td></tr>
+    </table>
+    <p>Backers supporting the Arc market: <strong>Bitwise, Cumberland, Dialectic, Galaxy, Gauntlet, Keyrock, Steakhouse Financial.</strong></p>
+
+    <div class="card warn">
+      <span class="label">Remember this distinction</span>
+      There is no separate "Arc AAVE" coin — this is the existing AAVE governance token/protocol expanding to a new chain. Exposure comes from using the lending market (supplying/borrowing), not buying a new token.
+    </div>
+
+    <div class="recap">
+      <span class="r-label">Quick Recap</span>
+      <ul>
+        <li>Aave V4 = audited, institutionally-backed lending protocol, live on Arc since launch</li>
+        <li>Went through a public governance process (Temp Check → ARFC → live)</li>
+        <li>Committed $10M total to the Aave DAO over 5 years</li>
+        <li>Hub-and-Spoke + ERC-4626 vaults = the two big V4 architecture changes</li>
+        <li>No separate token — it's the existing AAVE protocol, not a new coin</li>
+      </ul>
+    </div>
+
+    <div class="selfcheck-wrap">
+      <span class="sc-label">Check Your Understanding</span>
+      <div class="sc-card">
+        <div class="sc-q">1. What replaced V3's rebasing aTokens in Aave V4?</div>
+        <button class="sc-toggle" onclick="toggleSC(this)">Show answer</button>
+        <div class="sc-a">ERC-4626 vaults — a standard that removes rebasing behavior and simplifies accounting.</div>
+      </div>
+      <div class="sc-card">
+        <div class="sc-q">2. Name two firms supporting Aave's Arc deployment through risk management.</div>
+        <button class="sc-toggle" onclick="toggleSC(this)">Show answer</button>
+        <div class="sc-a">Gauntlet and Steakhouse Financial (also acceptable: Galaxy, Bitwise, Cumberland, Dialectic, Keyrock).</div>
+      </div>
+    </div>
+  `
+},
+{
+  id:"argus",
+  tag:"Section 3",
+  title:"Argus — The Token Launchpad",
+  html:`
+    <h3>Overview</h3>
+    <p>Argus (argus.world) is a <strong>permissionless token launchpad</strong> built directly on Arc. Anyone can create a token in minutes — no application, no identity check. Tax splits from every trade go to the creator, a buyback mechanism, liquidity, and holders, with all parameters fixed at launch.</p>
+    <p>Tokens climb toward a "graduation" milestone (a market-cap threshold that unlocks deeper liquidity), and a "King of the Hill" board highlights whatever token is pumping hardest. At the time of research, over <strong>6,400 tokens</strong> were listed, most with tiny market caps and extreme daily swings.</p>
+    <p>Argus also has its own platform token, <strong>$ARGUS</strong>, distinct from the individual memecoins launched through it.</p>
+
+    <div class="keyterms">
+      <span class="kt-label">Key Terms</span>
+      <div class="kt-item"><div class="kt-term">Permissionless launchpad</div><div class="kt-def">A platform where anyone can create and list a new token without approval, review, or gatekeeping.</div></div>
+      <div class="kt-item"><div class="kt-term">Bonding curve</div><div class="kt-def">A pricing mechanism where a token's price rises automatically as more of it is bought, based on a predefined mathematical formula.</div></div>
+      <div class="kt-item"><div class="kt-term">Tax split</div><div class="kt-def">A percentage skimmed from each buy/sell, redistributed to the creator, a buyback pool, liquidity, and/or holders.</div></div>
+      <div class="kt-item"><div class="kt-term">Graduation</div><div class="kt-def">The point where a launched token hits a market-cap milestone and moves into deeper, more permanent liquidity.</div></div>
+    </div>
+
+    <h3>Key Facts</h3>
+    <div class="stat-grid">
+      <div class="stat"><div class="n">$ARGUS</div><div class="l">Platform token</div></div>
+      <div class="stat"><div class="n">6,400+</div><div class="l">Tokens listed</div></div>
+      <div class="stat"><div class="n">1–3%</div><div class="l">Typical tax rate</div></div>
+    </div>
+    <p>$ARGUS contract: <span class="ca">0xeCe5cA8bf9220718E5727754026757512212cb3c</span></p>
+
+    <div class="card warn">
+      <span class="label">Risk level</span>
+      Highest-risk category of crypto asset. No audits, no team vetting, no product — just a name, a chart, and momentum. The large majority of tokens on any bonding-curve launchpad go to zero.
+    </div>
+
+    <div class="recap">
+      <span class="r-label">Quick Recap</span>
+      <ul>
+        <li>Argus = permissionless launchpad, anyone can create a token in minutes</li>
+        <li>Tax splits fund creator, buyback, liquidity, and holders — fixed at launch</li>
+        <li>Tokens "graduate" into deeper liquidity at a market-cap milestone</li>
+        <li>$ARGUS is the platform's own token, separate from individual launches</li>
+        <li>6,400+ tokens listed, most extremely small and volatile</li>
+      </ul>
+    </div>
+
+    <div class="selfcheck-wrap">
+      <span class="sc-label">Check Your Understanding</span>
+      <div class="sc-card">
+        <div class="sc-q">1. What happens to a token when it hits its "graduation" milestone?</div>
+        <button class="sc-toggle" onclick="toggleSC(this)">Show answer</button>
+        <div class="sc-a">It moves into deeper, more permanent liquidity.</div>
+      </div>
+      <div class="sc-card">
+        <div class="sc-q">2. Is $ARGUS the same thing as one of the 6,400+ tokens launched through the platform?</div>
+        <button class="sc-toggle" onclick="toggleSC(this)">Show answer</button>
+        <div class="sc-a">No — $ARGUS is the platform's own governance/platform token, distinct from the individual memecoins created by users through Argus.</div>
+      </div>
+    </div>
+  `
+},
+{
+  id:"synthra",
+  tag:"Section 4",
+  title:"Synthra — Trading Infrastructure",
+  html:`
+    <h3>Overview</h3>
+    <p>Synthra (synthra.org) positions itself as trading <strong>infrastructure</strong> rather than a memecoin factory — combining spot swaps, concentrated liquidity provision, cross-chain routing, and Hyperliquid-powered perpetual futures into one interface. It splits its architecture into three layers: <strong>liquidity, execution, and routing</strong>.</p>
+    <p>Synthra ran a testnet that crossed <strong>$1.6M in TVL</strong> and is now confirmed live on Arc mainnet, alongside earlier integrations on Robinhood Chain and Uomi Network testnets.</p>
+
+    <div class="keyterms">
+      <span class="kt-label">Key Terms</span>
+      <div class="kt-item"><div class="kt-term">Chain abstraction</div><div class="kt-def">Designing an app so users don't need to think about which specific blockchain their trade or action executes on — the app handles routing behind the scenes.</div></div>
+      <div class="kt-item"><div class="kt-term">Concentrated liquidity</div><div class="kt-def">A liquidity-provision model where LPs focus capital within specific price ranges instead of spreading it across the entire price curve — more capital-efficient.</div></div>
+      <div class="kt-item"><div class="kt-term">Perpetual futures ("perps")</div><div class="kt-def">Derivative contracts that let traders speculate on an asset's price with leverage, without an expiration date.</div></div>
+    </div>
+
+    <h3>Key Facts</h3>
+    <div class="stat-grid">
+      <div class="stat"><div class="n">$1.6M</div><div class="l">Testnet TVL</div></div>
+      <div class="stat"><div class="n">SYN</div><div class="l">Token ticker</div></div>
+      <div class="stat"><div class="n">Upcoming</div><div class="l">CoinGecko status</div></div>
+    </div>
+
+    <div class="card warn">
+      <span class="label">No live token yet</span>
+      SYN is listed on CoinGecko as an <em>upcoming</em> cryptocurrency with price data "currently unavailable." There is nothing to buy here yet — treat anything claiming to be "the Synthra token" as unverified until confirmed on the official site.
+    </div>
+
+    <div class="recap">
+      <span class="r-label">Quick Recap</span>
+      <ul>
+        <li>Synthra = chain-abstracted trading layer: swaps + LP + perps in one interface</li>
+        <li>Uses Hyperliquid's infrastructure for perpetual futures rather than building its own</li>
+        <li>Real testnet track record: $1.6M TVL, multi-chain (Arc, Robinhood Chain, Uomi)</li>
+        <li>No live, tradeable SYN token as of this guide — status is "upcoming"</li>
+      </ul>
+    </div>
+
+    <div class="selfcheck-wrap">
+      <span class="sc-label">Check Your Understanding</span>
+      <div class="sc-card">
+        <div class="sc-q">1. Does Synthra have its own perpetual futures engine?</div>
+        <button class="sc-toggle" onclick="toggleSC(this)">Show answer</button>
+        <div class="sc-a">No — it plugs into Hyperliquid's existing infrastructure rather than building its own from scratch.</div>
+      </div>
+      <div class="sc-card">
+        <div class="sc-q">2. What's the current status of the SYN token?</div>
+        <button class="sc-toggle" onclick="toggleSC(this)">Show answer</button>
+        <div class="sc-a">Not live — listed as "upcoming" on CoinGecko with price data unavailable.</div>
+      </div>
+    </div>
+  `
+},
+{
+  id:"pionarc",
+  tag:"Section 5",
+  title:"PionArc & $PI",
+  html:`
+    <h3>Overview</h3>
+    <p>PionArc (pionarc.com) is a lore-driven meme site claiming Circle hid the digits of <strong>π (pi)</strong> inside the coinbase address of Arc's mainnet genesis block. Dropping the "0x" prefix and adding a decimal point to that address produces the opening digits of pi. Whether intentional or coincidence, the story spread fast, and a community memecoin ($PI) launched within days of mainnet going live.</p>
+    <p>$PI trades through <strong>Argus</strong> (Section 3) — it's one of thousands of tokens on that launchpad, just with a more developed lore page around it.</p>
+
+    <div class="keyterms">
+      <span class="kt-label">Key Terms</span>
+      <div class="kt-item"><div class="kt-term">Genesis block</div><div class="kt-def">The very first block of a blockchain, containing its starting configuration and parameters.</div></div>
+      <div class="kt-item"><div class="kt-term">Coinbase address</div><div class="kt-def">A field in a blockchain's configuration, sometimes used as a placeholder value by the engineers who set up the chain's launch.</div></div>
+      <div class="kt-item"><div class="kt-term">Memecoin</div><div class="kt-def">A token whose value is driven primarily by internet culture, humor, or narrative rather than by a product or underlying utility.</div></div>
+    </div>
+
+    <h3>Key Facts</h3>
+    <div class="stat-grid">
+      <div class="stat"><div class="n">$PI</div><div class="l">Ticker</div></div>
+      <div class="stat"><div class="n">Argus</div><div class="l">Trades on</div></div>
+    </div>
+    <p>$PI contract: <span class="ca">0x30aC39DeC8a854c5Fd03AA429E3BEF32a7E4c84a</span></p>
+
+    <div class="card warn">
+      <span class="label">The project's own words</span>
+      "$PI is a community memecoin on Arc. Not affiliated with Circle or Arc. Not financial advice." — stated directly on PionArc's own site.
+    </div>
+
+    <div class="recap">
+      <span class="r-label">Quick Recap</span>
+      <ul>
+        <li>PionArc's story: pi's digits allegedly hidden in Arc's genesis block coinbase address</li>
+        <li>$PI is a community memecoin, not an official Circle or Arc product</li>
+        <li>It trades on Argus, same as any other launched token there</li>
+        <li>The site itself openly discloses it's not affiliated and not financial advice</li>
+      </ul>
+    </div>
+
+    <div class="selfcheck-wrap">
+      <span class="sc-label">Check Your Understanding</span>
+      <div class="sc-card">
+        <div class="sc-q">1. Where does $PI actually trade?</div>
+        <button class="sc-toggle" onclick="toggleSC(this)">Show answer</button>
+        <div class="sc-a">Through Argus — it's one of the many tokens launched on that platform.</div>
+      </div>
+      <div class="sc-card">
+        <div class="sc-q">2. According to its own site, is $PI affiliated with Circle?</div>
+        <button class="sc-toggle" onclick="toggleSC(this)">Show answer</button>
+        <div class="sc-a">No — PionArc states plainly it is a community memecoin, not affiliated with Circle or Arc.</div>
+      </div>
+    </div>
+  `
+},
+{
+  id:"liquidlaunch",
+  tag:"Section 6",
+  title:"LiquidLaunch — Multichain Launchpad",
+  html:`
+    <h3>Overview</h3>
+    <p>LiquidLaunch (launch.liqd.ag) is a multichain launchpad from <strong>Liquid Labs</strong>, originally built for Hyperliquid's HyperEVM and now expanded to <strong>Robinhood Chain</strong> and <strong>Arc</strong>. It's part of a broader product stack: LiquidLaunch (the launchpad itself), LiquidSwap (a DEX aggregator routing across 20+ exchanges), and LiquidCore (an oracle-validated AMM).</p>
+    <p>Its bonding curve uses an <strong>anti-sniper window</strong> — funds the creator sends with the token-creation transaction automatically buy tokens for them first, blocking bots from front-running the launch. Once a curve completes, the token graduates into LiquidCore's deeper liquidity.</p>
+
+    <div class="keyterms">
+      <span class="kt-label">Key Terms</span>
+      <div class="kt-item"><div class="kt-term">DEX aggregator</div><div class="kt-def">A tool that scans multiple decentralized exchanges to find and execute the best available price for a trade.</div></div>
+      <div class="kt-item"><div class="kt-term">Anti-snipe protection</div><div class="kt-def">A mechanism that prevents bots from buying a newly launched token before human buyers get a fair chance.</div></div>
+      <div class="kt-item"><div class="kt-term">Virtual liquidity</div><div class="kt-def">Synthetic liquidity provided by a bonding curve formula itself, letting trading start immediately without a creator seeding real capital first.</div></div>
+      <div class="kt-item"><div class="kt-term">Revenue-share / staking</div><div class="kt-def">A mechanic where token holders who stake earn a share of a platform's actual trading fee revenue.</div></div>
+    </div>
+
+    <h3>Key Facts</h3>
+    <div class="stat-grid">
+      <div class="stat"><div class="n">$LIQD</div><div class="l">Ticker</div></div>
+      <div class="stat"><div class="n">~1.2B</div><div class="l">Max supply</div></div>
+      <div class="stat"><div class="n">100%</div><div class="l">Revenue to stakers</div></div>
+      <div class="stat"><div class="n">~96%</div><div class="l">Down from ATH</div></div>
+    </div>
+
+    <div class="card warn">
+      <span class="label">Status check</span>
+      LiquidLaunch's dedicated Arc page was still showing "coming soon" at time of research, even though the broader platform is live on HyperEVM and Robinhood Chain. Verify live status before relying on it.
+    </div>
+
+    <div class="recap">
+      <span class="r-label">Quick Recap</span>
+      <ul>
+        <li>LiquidLaunch = multichain launchpad (HyperEVM, Robinhood Chain, Arc), not Arc-native</li>
+        <li>Three-part stack: LiquidLaunch, LiquidSwap, LiquidCore</li>
+        <li>Anti-snipe window protects creators/early buyers from sniping bots</li>
+        <li>$LIQD stakers get 100% of LiquidLaunch + LiquidSwap revenue — a real revenue-share mechanic</li>
+        <li>Arc-specific page was still "coming soon" at time of research — verify before teaching it as fully live</li>
+      </ul>
+    </div>
+
+    <div class="selfcheck-wrap">
+      <span class="sc-label">Check Your Understanding</span>
+      <div class="sc-card">
+        <div class="sc-q">1. What does LiquidLaunch's anti-sniper window actually do?</div>
+        <button class="sc-toggle" onclick="toggleSC(this)">Show answer</button>
+        <div class="sc-a">It lets the creator's own funds buy tokens first, before bots can snipe the launch.</div>
+      </div>
+      <div class="sc-card">
+        <div class="sc-q">2. What makes $LIQD structurally different from most memecoins?</div>
+        <button class="sc-toggle" onclick="toggleSC(this)">Show answer</button>
+        <div class="sc-a">Stakers receive 100% of LiquidLaunch and LiquidSwap's actual trading revenue — a real cash-flow mechanic most memecoins don't have.</div>
+      </div>
+    </div>
+  `
+},
+{
+  id:"framework",
+  tag:"Section 7",
+  title:"Putting It Together",
+  html:`
+    <h3>Overview</h3>
+    <p>Arc hosts two layers at once: an <strong>institutional layer</strong> (the chain itself, Aave V4) and a <strong>speculative layer</strong> (Argus, PionArc, LiquidLaunch tokens). The same properties that attract BlackRock — cheap, predictable fees and sub-second finality — are exactly what attracts memecoin traders. That's not a contradiction; it's the actual story of this chain's first week.</p>
+
+    <table>
+      <tr><th>Institutional layer</th><th>Speculative layer</th></tr>
+      <tr><td>Arc Network (BlackRock, Visa, Mastercard validators)</td><td>Argus and its 6,000+ memecoins</td></tr>
+      <tr><td>Aave V4 (audited, Gauntlet/Galaxy/Steakhouse backed)</td><td>$PI / PionArc (lore-driven meme)</td></tr>
+      <tr><td>Synthra's infrastructure (no live token yet)</td><td>Tokens launched via LiquidLaunch</td></tr>
+    </table>
+
+    <div class="keyterms">
+      <span class="kt-label">Key Terms</span>
+      <div class="kt-item"><div class="kt-term">DYOR</div><div class="kt-def">"Do Your Own Research" — the practice of independently verifying a project's claims, backers, and token status before acting on it.</div></div>
+    </div>
+
+    <h3>The DYOR Checklist — memorize this</h3>
+    <ol>
+      <li><strong>Is there a live, confirmed token?</strong> (See: Synthra)</li>
+      <li><strong>Who backs it?</strong> (See: Aave V4 vs. an anonymous Argus launch)</li>
+      <li><strong>Does the project's own site tell you what it is?</strong> (See: PionArc's disclaimer)</li>
+      <li><strong>Is there real revenue, or just speculation?</strong> (See: LIQD's staking revenue share)</li>
+      <li><strong>How old is the deployment?</strong> (Testnet history vs. a token launched hours ago)</li>
+    </ol>
+
+    <div class="card legit">
+      <span class="label">Closing point to remember</span>
+      Arc is testing whether institutional-grade finance and open, permissionless speculation can coexist on the same rails. Both are live right now. The goal isn't picking a side — it's being able to tell, for any given project, which layer it actually belongs to before deciding anything.
+    </div>
+
+    <div class="recap">
+      <span class="r-label">Quick Recap</span>
+      <ul>
+        <li>Arc = one chain, two layers: institutional and speculative, running simultaneously</li>
+        <li>The chain's own design (cheap fees, fast finality) fuels both layers equally</li>
+        <li>The 5-question DYOR checklist applies to any Arc project, not just the six covered here</li>
+      </ul>
+    </div>
+
+    <div class="selfcheck-wrap">
+      <span class="sc-label">Check Your Understanding</span>
+      <div class="sc-card">
+        <div class="sc-q">1. Why does the same chain attract both BlackRock and memecoin traders?</div>
+        <button class="sc-toggle" onclick="toggleSC(this)">Show answer</button>
+        <div class="sc-a">The same design choices — cheap, predictable USDC gas and sub-second finality — that appeal to institutions also make the chain ideal for fast, cheap speculative trading.</div>
+      </div>
+      <div class="sc-card">
+        <div class="sc-q">2. What's the first question on the DYOR checklist?</div>
+        <button class="sc-toggle" onclick="toggleSC(this)">Show answer</button>
+        <div class="sc-a">Is there a live, confirmed token? (Not just a product or a promise.)</div>
+      </div>
+    </div>
+  `
+},
+{
+  id:"glossary",
+  tag:"Section 8",
+  title:"Glossary",
+  html:`
+    <p>Every key term from this guide, in one place, alphabetized. Use this for quick review before the practice exam.</p>
+    <div class="glossary-list">
+      <div class="g-item"><div class="g-term">Anti-snipe protection</div><div class="g-def">A mechanism that prevents bots from buying a newly launched token before human buyers get a fair chance.</div></div>
+      <div class="g-item"><div class="g-term">Bonding curve</div><div class="g-def">A pricing mechanism where a token's price rises automatically as more of it is bought, based on a predefined formula.</div></div>
+      <div class="g-item"><div class="g-term">Chain abstraction</div><div class="g-def">Designing an app so users don't need to think about which blockchain their action executes on.</div></div>
+      <div class="g-item"><div class="g-term">Coinbase address</div><div class="g-def">A configuration field in a blockchain's genesis file, sometimes used as a placeholder by the chain's engineers.</div></div>
+      <div class="g-item"><div class="g-term">Concentrated liquidity</div><div class="g-def">A liquidity-provision model focusing capital in specific price ranges for greater capital efficiency.</div></div>
+      <div class="g-item"><div class="g-term">DEX aggregator</div><div class="g-def">A tool that scans multiple decentralized exchanges to find the best available trade price.</div></div>
+      <div class="g-item"><div class="g-term">DYOR</div><div class="g-def">"Do Your Own Research" — independently verifying a project before acting on it.</div></div>
+      <div class="g-item"><div class="g-term">ERC-4626</div><div class="g-def">A token vault standard that avoids rebasing behavior, used in Aave V4.</div></div>
+      <div class="g-item"><div class="g-term">Finality</div><div class="g-def">The point at which a blockchain transaction becomes permanent and irreversible.</div></div>
+      <div class="g-item"><div class="g-term">Gas fee</div><div class="g-def">The transaction fee paid to use a blockchain network — paid in USDC on Arc.</div></div>
+      <div class="g-item"><div class="g-term">Genesis block</div><div class="g-def">The very first block of a blockchain, containing its starting configuration.</div></div>
+      <div class="g-item"><div class="g-term">Graduation</div><div class="g-def">When a launched token hits a market-cap milestone and moves into deeper liquidity.</div></div>
+      <div class="g-item"><div class="g-term">Hub-and-Spoke model</div><div class="g-def">Aave V4's architecture: a central Liquidity Hub feeding customizable Spoke markets.</div></div>
+      <div class="g-item"><div class="g-term">Layer-1 blockchain</div><div class="g-def">A base blockchain network that other applications are built on top of.</div></div>
+      <div class="g-item"><div class="g-term">Lending protocol</div><div class="g-def">A DeFi app where users supply assets to earn interest, and others borrow against collateral.</div></div>
+      <div class="g-item"><div class="g-term">Memecoin</div><div class="g-def">A token whose value is driven mainly by internet culture or narrative rather than utility.</div></div>
+      <div class="g-item"><div class="g-term">Permissionless launchpad</div><div class="g-def">A platform where anyone can create and list a token without approval or gatekeeping.</div></div>
+      <div class="g-item"><div class="g-term">Perpetual futures ("perps")</div><div class="g-def">Leveraged derivative contracts with no expiration date.</div></div>
+      <div class="g-item"><div class="g-term">Proof-of-authority (PoA)</div><div class="g-def">A consensus model with a fixed, known set of approved validators.</div></div>
+      <div class="g-item"><div class="g-term">Revenue-share / staking</div><div class="g-def">A mechanic where stakers earn a share of a platform's real trading-fee revenue.</div></div>
+      <div class="g-item"><div class="g-term">Tax split</div><div class="g-def">A percentage skimmed from trades and redistributed to creator, buyback, liquidity, and/or holders.</div></div>
+      <div class="g-item"><div class="g-term">Temp Check / ARFC</div><div class="g-def">Early stages of Aave's governance process before a formal vote.</div></div>
+      <div class="g-item"><div class="g-term">TVL (Total Value Locked)</div><div class="g-def">The total dollar value of assets deposited in a DeFi protocol.</div></div>
+      <div class="g-item"><div class="g-term">Validator</div><div class="g-def">An entity that confirms and adds new blocks of transactions to a blockchain.</div></div>
+      <div class="g-item"><div class="g-term">Virtual liquidity</div><div class="g-def">Synthetic liquidity from a bonding curve formula, allowing trading before real capital is deposited.</div></div>
+    </div>
+  `
+}
+];
+
+/* ============ PRACTICE EXAM DATA ============ */
+const quiz = [
+  {q:"Who built Arc, and what stablecoin does it use for gas fees?", opts:["Coinbase; USDC","Circle; USDC","Tether; USDT","Ripple; RLUSD"], correct:1, exp:"Arc was built by Circle, the issuer of USDC, and every transaction fee on Arc is paid in USDC rather than a separate volatile gas token."},
+  {q:"Which of these is part of Arc's founding validator cohort?", opts:["Coinbase and Kraken","BlackRock and Visa","Binance and OKX","Uniswap Labs"], correct:1, exp:"Circle's founding validator cohort includes institutions like BlackRock, Visa, Mastercard, DTCC, and Goldman Sachs — a fixed, known, vetted set of about 20 SOC 2-certified operators."},
+  {q:"What consensus model does Arc run on?", opts:["Open proof-of-stake, anyone can validate","Proof-of-authority with a fixed, known validator set","Proof-of-work mining","No consensus mechanism"], correct:1, exp:"Arc runs on proof-of-authority: a fixed group of known, vetted institutions produces and validates blocks."},
+  {q:"What throughput and finality does Arc target?", opts:["10 TPS, 10-minute finality","3,000+ TPS, sub-second finality","100 TPS, 1-hour finality","Unlimited TPS, no finality"], correct:1, exp:"Arc targets throughput above 3,000 TPS with deterministic sub-second finality."},
+  {q:"When did Arc's public mainnet go live?", opts:["January 1, 2026","September 16, 2026","December 25, 2025","June 9, 2026"], correct:1, exp:"Arc's public mainnet launched on September 16, 2026."},
+  {q:"Is Circle's minted ARC token currently tradeable?", opts:["Yes, it's live on major exchanges","No — Circle confirmed it is not live, tradeable, or active for any utility yet","Yes, it replaced USDC as gas","It was never actually minted"], correct:1, exp:"Circle's own account confirmed ARC is not live, tradeable, available for public use, or active for staking, governance, fees, or utility."},
+  {q:"What replaces Aave V3's rebasing aTokens in V4?", opts:["Wrapped stablecoins","ERC-4626 vaults","NFT receipts","Nothing, V4 keeps rebasing"], correct:1, exp:"Aave V4 adopts the ERC-4626 vault standard, eliminating the rebasing behavior of the old aTokens."},
+  {q:"What is Aave V4's new liquidity architecture called?", opts:["Pool-and-Bridge","Hub-and-Spoke","Vault-and-Chain","Layer-and-Loop"], correct:1, exp:"V4 introduces a Hub-and-Spoke model: a central Liquidity Hub on each chain feeds customizable Spoke markets."},
+  {q:"How much did Aave Labs commit to the Aave DAO for the Arc deployment?", opts:["$500,000 one-time","A minimum of $2M/year over 5 years ($10M total)","$100M upfront","Nothing"], correct:1, exp:"The proposal committed a minimum of $2 million per year over five years, totaling $10 million."},
+  {q:"Which firm is supporting Aave's Arc market through risk oversight?", opts:["Coinbase and Kraken","Gauntlet and Steakhouse Financial","Robinhood and Schwab","None — Aave operates it alone"], correct:1, exp:"Bitwise, Cumberland, Dialectic, Galaxy, Gauntlet, Keyrock, and Steakhouse Financial all support the Arc market."},
+  {q:"On Argus, what happens when a token hits its milestone threshold?", opts:["It's automatically deleted","It \"graduates\" into deeper liquidity","The creator gets banned","Trading fees drop to zero"], correct:1, exp:"Tokens climb toward a graduation milestone — a market-cap threshold that unlocks deeper, more permanent liquidity."},
+  {q:"Roughly how many tokens were listed on Argus at the time of research?", opts:["About 50","Around 6,400+","Exactly 100","Over 1 million"], correct:1, exp:"Argus had more than 6,400 tokens listed, most with tiny market caps and extreme volatility."},
+  {q:"What is the current status of Synthra's SYN token?", opts:["Trading on five major exchanges","Not yet live — listed as \"upcoming,\" price unavailable","Already at a $500M market cap","Merged into the AAVE token"], correct:1, exp:"SYN is listed on CoinGecko as an upcoming cryptocurrency with price data currently unavailable."},
+  {q:"What does Synthra use for its perpetual futures functionality?", opts:["Its own custom-built engine","Hyperliquid's infrastructure","Aave's lending pools","It doesn't offer perpetuals"], correct:1, exp:"Synthra's perpetual futures are powered by Hyperliquid's infrastructure rather than being built from scratch."},
+  {q:"According to PionArc's own site, what is $PI?", opts:["An official Circle product","A community memecoin, not affiliated with Circle or Arc","A stablecoin pegged to π","Aave's governance token"], correct:1, exp:"PionArc states directly: \"$PI is a community memecoin on Arc. Not affiliated with Circle or Arc. Not financial advice.\""},
+  {q:"What genesis-block detail does PionArc's lore center on?", opts:["A hidden Bitcoin address","The digits of π allegedly encoded in Arc's coinbase address at block 0","A secret message from Jeremy Allaire","An Ethereum smart contract bug"], correct:1, exp:"PionArc's story is that Circle hid the digits of π inside the coinbase address of Arc's mainnet genesis block."},
+  {q:"Where does $PI actually trade?", opts:["Its own dedicated exchange","Through Argus, like other launched tokens","Directly on Circle's platform","It doesn't trade anywhere"], correct:1, exp:"$PI trades through Argus — it's one of the thousands of tokens on that launchpad."},
+  {q:"What chains does LiquidLaunch support?", opts:["Only Arc","Only Ethereum mainnet","HyperEVM, Robinhood Chain, and Arc","Only Solana"], correct:2, exp:"LiquidLaunch is a fair-launch platform originally built for HyperEVM, now expanded to Robinhood Chain and Arc as well."},
+  {q:"What anti-bot feature does LiquidLaunch's bonding curve include?", opts:["A 24-hour trading delay for everyone","An anti-sniper window that lets the creator buy first","Mandatory KYC before every trade","A minimum $10,000 buy-in"], correct:1, exp:"Funds the creator sends with the token-creation transaction automatically buy tokens for them first, blocking sniping bots."},
+  {q:"What does the LIQD token's staking mechanic do?", opts:["Nothing, purely speculative","100% of LiquidLaunch/LiquidSwap revenue goes back to stakers","Only grants voting rights","Burns 1% of supply monthly"], correct:1, exp:"100% of the revenue generated on LiquidLaunch and LiquidSwap goes back to LIQD stakers — a real revenue-share mechanic."},
+  {q:"Roughly what is LIQD's max/circulating supply?", opts:["21 million","1.2 billion","1 trillion","Unlimited"], correct:1, exp:"LIQD has a max and circulating supply of roughly 1.2 billion tokens."},
+  {q:"What's the biggest practical difference between Aave V4 and the Argus token ecosystem?", opts:["Aave uses a different blockchain entirely","Aave is audited with institutional backers; most Argus tokens are unaudited and brand-new","Argus tokens are illegal, Aave isn't","There is no meaningful difference"], correct:1, exp:"Aave V4 is a battle-tested, audited protocol backed by risk managers. Argus tokens are typically brand-new, unaudited, anonymous launches."},
+  {q:"What's the core tension running through the whole Arc ecosystem?", opts:["Arc is too slow to matter","The same speed and cheap USDC gas that attracts BlackRock also attracts memecoin traders","Arc has no real projects at all","Aave refuses to support Arc"], correct:1, exp:"The same properties that make Arc attractive to institutions also make it attractive to speculative traders — that tension is the actual story."},
+  {q:"According to the DYOR checklist, what's a key difference between LIQD and most memecoins?", opts:["LIQD has no risk at all","LIQD has a real revenue-share mechanic tied to actual trading fees","LIQD is government-backed","There's no difference"], correct:1, exp:"LIQD stakers receive real trading fee revenue — most memecoins have no underlying cash flow at all."}
+];
+
+/* ============ RENDER ============ */
+const navScroll = document.getElementById('navScroll');
+const mainEl = document.getElementById('main');
+let current = 0;
+const total = modules.length + 1; // +1 for practice exam
+
+modules.forEach((m,i)=>{
+  const pill = document.createElement('button');
+  pill.className='pill';
+  pill.textContent = m.title.split(' — ')[0].split(' — ')[0];
+  pill.onclick = ()=>render(i);
+  navScroll.appendChild(pill);
+});
+const quizPill = document.createElement('button');
+quizPill.className='pill';
+quizPill.textContent = 'Practice Exam';
+quizPill.onclick = ()=>render(modules.length);
+navScroll.appendChild(quizPill);
+
+function render(i){
+  current = i;
+  document.querySelectorAll('.pill').forEach((p,idx)=>p.classList.toggle('active', idx===i));
+  document.getElementById('progressBar').style.width = ((i+1)/total*100)+'%';
+  document.getElementById('midLabel').textContent = i < modules.length ? `Section ${i+1} of ${modules.length}` : 'Practice Exam';
+  document.getElementById('prevBtn').disabled = i===0;
+  const nb = document.getElementById('nextBtn');
+  nb.innerHTML = i===total-1 ? '<span class="txt">Done</span> ✓' : '<span class="txt">Next</span> →';
+  nb.disabled = i===total-1;
+
+  mainEl.innerHTML='';
+  if(i < modules.length){
+    const m = modules[i];
+    const div = document.createElement('div');
+    div.className='module active';
+    div.innerHTML = `<span class="module-tag">${m.tag}</span><h2>${m.title}</h2>${m.html}`;
+    mainEl.appendChild(div);
+  } else {
+    renderQuiz();
+  }
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function toggleSC(btn){
+  const a = btn.nextElementSibling;
+  a.classList.toggle('show');
+  btn.textContent = a.classList.contains('show') ? 'Hide answer' : 'Show answer';
+}
+
+function renderQuiz(){
+  const div = document.createElement('div');
+  div.className='module active';
+  let html = `<span class="module-tag">Final Check</span><h2>Practice Exam</h2>
+  <p>${quiz.length} questions covering every section. Use this to confirm what you've retained before moving on.</p>
+  <div id="scoreBox"><div class="big" id="scoreNum">0/${quiz.length}</div><div>Exam complete</div></div>
+  <div id="quizList"></div>`;
+  div.innerHTML = html;
+  mainEl.appendChild(div);
+
+  const list = document.getElementById('quizList');
+  quiz.forEach((q,qi)=>{
+    const card = document.createElement('div');
+    card.className='qcard';
+    card.innerHTML = `<span class="qnum">Question ${qi+1} of ${quiz.length}</span><h4>${q.q}</h4>`;
+    q.opts.forEach((opt,oi)=>{
+      const b = document.createElement('button');
+      b.className='opt';
+      b.textContent = opt;
+      b.onclick = ()=>answer(qi,oi,card);
+      card.appendChild(b);
+    });
+    const ex = document.createElement('div');
+    ex.className='explain';
+    ex.id = `exp-${qi}`;
+    ex.textContent = q.exp;
+    card.appendChild(ex);
+    list.appendChild(card);
+  });
+}
+
+let scores = {};
+function answer(qi,oi,card){
+  if(scores[qi] !== undefined) return;
+  const correctIdx = quiz[qi].correct;
+  const opts = card.querySelectorAll('.opt');
+  opts.forEach((o,idx)=>{
+    o.disabled = true;
+    if(idx===correctIdx) o.classList.add('correct');
+    else if(idx===oi) o.classList.add('incorrect');
+  });
+  document.getElementById(`exp-${qi}`).classList.add('show');
+  scores[qi] = (oi===correctIdx);
+  if(Object.keys(scores).length === quiz.length){
+    const right = Object.values(scores).filter(Boolean).length;
+    document.getElementById('scoreBox').style.display='block';
+    document.getElementById('scoreNum').textContent = `${right}/${quiz.length}`;
+    document.getElementById('scoreBox').scrollIntoView({behavior:'smooth', block:'center'});
+  }
+}
+
+function go(dir){
+  const next = current + dir;
+  if(next>=0 && next<total) render(next);
+}
+
+render(0);
+</script>
+</body>
+</html>
